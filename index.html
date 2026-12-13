@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudMarket — Маркетплейс готовых семестровок</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <div>
+          <h1 class="brand-title">StudMarket</h1>
+          <span class="brand-subtitle">Банк готовых семестровок и курсовых</span>
+        </div>
+      </div>
+      <button id="randomIdeaBtn" class="btn btn-accent">
+        🎲 Подобрать случайную тему
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Блок сгенерированной идеи -->
+    <div id="randomIdeaBox" class="idea-banner d-none">
+      <div>
+        <span class="idea-label">Рекомендуемая тема:</span>
+        <strong id="randomIdeaText"></strong>
+      </div>
+      <button id="addGeneratedIdeaBtn" class="btn btn-primary btn-sm">
+        + В корзину
+      </button>
+    </div>
+
+    <div class="content-grid">
+      <!-- Левая колонка: Каталог -->
+      <section class="catalog-section">
+        <div class="section-header">
+          <h2>Каталог готовых проектов</h2>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="🔍 Поиск по теме или стеку..."
+          >
+        </div>
+
+        <div id="projectsContainer" class="projects-grid">
+          <!-- Карточки рендерятся через JS -->
+        </div>
+      </section>
+
+      <!-- Правая колонка: Корзина и история -->
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="panel-header">
+            <span>🛒 Выбранные проекты</span>
+            <span id="cartCountBadge" class="badge-count">0</span>
+          </div>
+
+          <ul id="cartList" class="cart-list">
+            <!-- Элементы корзины рендерятся через JS -->
+          </ul>
+
+          <div class="total-row">
+            <span>Итого к оплате:</span>
+            <span id="totalPriceText" class="total-price">0 ₽</span>
+          </div>
+
+          <form id="orderForm" class="order-form">
+            <div class="form-group">
+              <label for="studentNameInput">Ваше имя и группа</label>
+              <input type="text" id="studentNameInput" placeholder="Иван Иванов, 11-503" required>
+            </div>
+            <div class="form-group">
+              <label for="contactInput">Telegram или Email</label>
+              <input type="text" id="contactInput" placeholder="@username" required>
+            </div>
+            <button type="submit" id="submitOrderBtn" class="btn btn-success w-100" disabled>
+              Оформить заказ
+            </button>
+          </form>
+
+          <div id="orderStatusAlert" class="status-alert d-none"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span>📦 Мои оформленные заказы</span>
+          </div>
+          <ul id="ordersHistoryList" class="orders-list">
+            <!-- История заказов рендерится через JS -->
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+</body>
+</html>
