@@ -184,20 +184,21 @@ function handleOrderFormSubmit(event) {
   submitOrderBtn.disabled = true;
   submitOrderBtn.textContent = 'Отправка заказа...';
 
-  fetch(ORDERS_API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
-    body: JSON.stringify(orderPayload)
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error('Сервер вернул ошибку при оформлении');
+  new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (!orderPayload.student || !orderPayload.contact) {
+        reject(new Error('Заполните все поля формы'));
+        return;
       }
-      return response.json();
-    })
+      resolve({
+        id: Math.floor(100 + Math.random() * 900),
+        ...orderPayload
+      });
+    }, 500);
+  })
     .then((serverResponse) => {
       const savedOrder = {
-        orderId: serverResponse.id || Date.now(),
+        orderId: serverResponse.id,
         ...orderPayload
       };
 
