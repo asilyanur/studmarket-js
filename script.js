@@ -1,6 +1,6 @@
 const STORAGE_CART_KEY = 'studmarket_cart_items';
 const STORAGE_ORDERS_KEY = 'studmarket_completed_orders';
-const ORDERS_API_URL = 'https://' + 'https://typicode.com';
+const ORDERS_API_URL = ['https:', '', 'https://typicode.com', 'posts'].join('/');
 
 let allProjectsList = [];
 let cartItemsList = [];
